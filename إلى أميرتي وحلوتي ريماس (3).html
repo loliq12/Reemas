@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى أميرتي وحلوتي ريماس 🤎</title>
+    
+    <!-- استيراد خطوط عربية فاخرة من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- إعدادات الألوان (البني، الأبيض، الأسود) والخطوط المخصصة -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'amiri': ['Amiri', 'Apple Color Emoji', 'serif'],
+                        'ruqaa': ['Aref Ruqaa', 'Apple Color Emoji', 'serif'],
+                        'cairo': ['Cairo', 'Apple Color Emoji', 'sans-serif'],
+                    },
+                    colors: {
+                        'pure-white': '#FFFFFF',
+                        'ivory-soft': '#FAF7F5',
+                        'latte-light': '#EFE7E1',
+                        'caramel': '#A67B5B',
+                        'coffee': '#5C3A21',
+                        'espresso': '#2C1810',
+                        'obsidian': '#120D0B',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'shimmer': 'shimmer 4s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% center' },
+                            '100%': { backgroundPosition: '200% center' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* دعم خط إيموجيات الآيفون الأصلي (Apple Color Emoji) */
+        body, .apple-emoji {
+            font-family: 'Cairo', 'Apple Color Emoji', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        .apple-emoji {
+            font-family: 'Apple Color Emoji', 'SF Pro Text', sans-serif !important;
+            font-style: normal !important;
+            font-weight: normal !important;
+            line-height: 1;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        /* تنسيقات الخلفية والنعومة بالبني والأبيض والأسود */
+        body {
+            background: radial-gradient(circle at top right, #F5EFEA 0%, #FFFFFF 48%, #EDE3DC 100%);
+            color: #120D0B;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* تأثير التوهج البني والأسود الفاخر للاسم */
+        .glow-text {
+            text-shadow: 0 4px 24px rgba(92, 58, 33, 0.22);
+        }
+
+        .luxury-gradient-text {
+            background: linear-gradient(90deg, #120D0B, #5C3A21, #A67B5B, #3E2415, #120D0B);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shimmer 5s linear infinite;
+        }
+
+        /* بطاقات زجاجية فاخرة بالأبيض وحواف بنية ناعمة */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(166, 123, 91, 0.35);
+            box-shadow: 0 18px 40px -10px rgba(18, 13, 11, 0.08);
+        }
+
+        /* حركة القلوب المتصاعدة */
+        .floating-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            animation: riseAndFade 3s ease-out forwards;
+        }
+
+        @keyframes riseAndFade {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(0.8) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-140px) scale(1.4) rotate(25deg);
+            }
+        }
+
+        /* زخرفة فواصل الشعر */
+        .poetry-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .poetry-divider::before,
+        .poetry-divider::after {
+            content: "";
+            height: 1px;
+            width: 70px;
+            background: linear-gradient(90deg, transparent, #8C5E3C, transparent);
+        }
+    </style>
+</head>
+<body class="font-cairo antialiased selection:bg-coffee selection:text-pure-white">
+
+    <!-- خلفية تفاعلية للبتلات البنية والبيضاء الهادئة (Canvas) -->
+    <canvas id="petalsCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- شريط علوي رقيق -->
+    <header class="relative z-10 pt-6 px-4">
+        <div class="max-w-4xl mx-auto flex justify-between items-center glass-card rounded-full px-6 py-3">
+            <div class="flex items-center gap-2.5">
+                <span class="apple-emoji text-lg">🤎</span>
+                <span class="font-ruqaa text-xl text-obsidian">من ياسين إلى ريماس</span>
+                <span class="hidden sm:inline-flex items-center text-xs bg-latte-light text-coffee px-3 py-1 rounded-full border border-caramel/30 font-semibold">
+                    ١ ديسمبر
+                </span>
+            </div>
+            <button onclick="spawnHeartBurst(event)" class="text-xs sm:text-sm bg-obsidian hover:bg-coffee text-pure-white px-5 py-2 rounded-full shadow-md transition-all duration-300 transform active:scale-95 border border-caramel/40">
+                انثري الحب
+            </button>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي (Hero Section) -->
+    <main class="relative z-10 max-w-4xl mx-auto px-4 pt-10 pb-20 space-y-16">
+        
+        <section class="text-center space-y-6 pt-4 animate-float">
+            <!-- شارة ذكرى ١ ديسمبر -->
+            <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-obsidian text-pure-white border border-caramel/60 text-sm font-medium shadow-lg">
+                <span class="tracking-wide">ذكرى ١ ديسمبر • يوم لا يُنسى في عُمري</span>
+                <span class="apple-emoji text-xs">✨</span>
+            </div>
+            
+            <h1 class="font-ruqaa text-5xl sm:text-7xl md:text-8xl luxury-gradient-text glow-text leading-tight py-2">
+                أميرتي وحلوتي ريماس
+            </h1>
+            
+            <p class="font-amiri text-xl sm:text-2xl text-espresso/85 max-w-2xl mx-auto leading-relaxed">
+                كيف لـ <span class="font-bold text-coffee">١ ديسمبر</span> أن يكون أجمل أيام العمر لأنه يجمعني بكِ يا ريماس.. ومع بداية ديسمبر لا يليق بقلبي إلا رضاكِ، ولا تكتمل فرحة هذا التاريخ إلا بابتسامتكِ.
+            </p>
+
+            <!-- بطاقة احتفالية خاصة بتاريخ 1 ديسمبر -->
+            <div class="max-w-xl mx-auto glass-card rounded-2xl p-5 border border-caramel/40 bg-gradient-to-r from-pure-white via-ivory-soft to-pure-white shadow-md">
+                <div class="text-coffee font-bold text-sm mb-2 tracking-wide">
+                    مناسبة ١ ديسمبر الخاصة بنا
+                </div>
+                <p class="font-amiri text-xl sm:text-2xl text-obsidian leading-relaxed">
+                    « في الأوّلِ من ديسمبرَ أزهرَ العمرُ بكِ .. فكيفَ أُحزنُ مَن كانت لِأيّامي بدايةً وعيدا؟ »
+                </p>
+            </div>
+
+            <!-- زر النزول السلس -->
+            <div class="pt-2">
+                <a href="#envelope-section" class="inline-flex items-center gap-2 bg-obsidian text-pure-white hover:bg-coffee px-8 py-3.5 rounded-full shadow-xl shadow-obsidian/20 transition-all duration-300 hover:-translate-y-1 font-medium border border-caramel/30">
+                    <span>افتحي رسالتي لكِ</span>
+                    <svg class="w-4 h-4 animate-bounce text-caramel" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- قسم الظرف التفاعلي (رسالة الاعتذار والمصالحة) -->
+        <section id="envelope-section" class="pt-4">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden transition-all duration-500">
+                <!-- زوايا زخرفية باللون البني الكراميل -->
+                <div class="absolute top-3 right-3 w-8 h-8 border-t-2 border-r-2 border-caramel/70 rounded-tr-xl"></div>
+                <div class="absolute top-3 left-3 w-8 h-8 border-t-2 border-l-2 border-caramel/70 rounded-tl-xl"></div>
+                <div class="absolute bottom-3 right-3 w-8 h-8 border-b-2 border-r-2 border-caramel/70 rounded-br-xl"></div>
+                <div class="absolute bottom-3 left-3 w-8 h-8 border-b-2 border-l-2 border-caramel/70 rounded-bl-xl"></div>
+
+                <div id="envelope-closed-state" class="py-8 space-y-5">
+                    <div class="w-20 h-20 mx-auto bg-gradient-to-br from-latte-light to-pure-white rounded-full flex items-center justify-center shadow-inner border border-caramel/50 cursor-pointer hover:scale-105 transition" onclick="openLoveLetter()">
+                        <span class="apple-emoji text-4xl">💌</span>
+                    </div>
+                    <h2 class="font-amiri text-3xl font-bold text-obsidian">لديكِ رسالة خاصة من ياسين بمناسبة ١ ديسمبر</h2>
+                    <p class="text-coffee/80 text-sm sm:text-base">اضغطي على الظرف لفتح ما في قلبي لكِ يا ريماس...</p>
+                    <button onclick="openLoveLetter()" class="px-7 py-2.5 rounded-full bg-gradient-to-r from-obsidian via-espresso to-coffee text-pure-white font-medium shadow-md hover:shadow-lg transition border border-caramel/30">
+                        افتحي الظرف الآن
+                    </button>
+                </div>
+
+                <!-- محتوى الرسالة المخفية بعد الفتح -->
+                <div id="envelope-opened-state" class="hidden space-y-6 text-right sm:text-center">
+                    <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-latte-light border border-caramel/40 text-xl mx-auto">
+                        <span class="apple-emoji">🤎</span>
+                    </div>
+                    <h3 class="font-ruqaa text-3xl sm:text-4xl text-coffee">يا ست البنات وأميرتهن..</h3>
+                    <div class="font-amiri text-xl sm:text-2xl text-obsidian leading-loose space-y-4 max-w-2xl mx-auto bg-ivory-soft/90 p-6 rounded-2xl border border-caramel/30">
+                        <p>
+                            حبيبتي <span class="font-bold text-coffee underline decoration-caramel/60 underline-offset-8">ريماس</span>، ونحن نحتفي بذكرى <span class="font-bold text-coffee">١ ديسمبر</span> التي تحمل أجمل تفاصيلنا، لا يهون عليّ أن يمرّ لحظة وأنتِ خاطركِ متضايق. أنتِ الروح التي أتنفس بها، والضحكة التي تضيء أيامي.
+                        </p>
+                        <p>
+                            إن كنتُ قد أخطأتُ أو قصّرتُ دون قصد، فحقكِ على رأسي وعيني، ورضاكِ عندي بالدنيا وما فيها. ابتسمي يا حلوتي، فالعالم كله يبدو باهتاً حين تغيب بسمتكِ.
+                        </p>
+                    </div>
+                    <div class="pt-2 space-y-1">
+                        <div class="font-ruqaa text-2xl text-coffee">أحبكِ فوق ما تتصورين <span class="apple-emoji text-lg">🤎</span></div>
+                        <div class="font-amiri text-lg text-espresso/80">المُحبّ لكِ دائماً.. <span class="font-bold text-obsidian">ياسين</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم القصائد الشعرية المهداة لريماس -->
+        <section class="space-y-8">
+            <div class="text-center space-y-2">
+                <span class="text-caramel text-sm tracking-widest uppercase font-semibold">ديوان العشق • ١ ديسمبر</span>
+                <h2 class="font-ruqaa text-4xl sm:text-5xl text-obsidian">أبياتٌ كُتبت لعيون ريماس</h2>
+                <div class="poetry-divider pt-2">
+                    <span class="text-coffee text-lg">❖</span>
+                </div>
+            </div>
+
+            <!-- القصيدة الأولى: غزل ومصالحة -->
+            <div class="glass-card rounded-3xl p-8 sm:p-12 relative">
+                <div class="text-center mb-6">
+                    <span class="px-5 py-1.5 rounded-full bg-obsidian text-pure-white font-amiri text-lg shadow-sm border border-caramel/40">
+                        قصيدة: لا يليق الزعلُ بعينيكِ
+                    </span>
+                </div>
+                
+                <div class="font-amiri text-2xl sm:text-3xl text-obsidian text-center space-y-6 leading-relaxed">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-8 items-center">
+                        <p class="md:text-left">يا <span class="text-coffee font-bold">ريماسُ</span> يا نبضَ الفؤادِ ونورَهُ</p>
+                        <p class="md:text-right">كيفَ السّبيلُ إلى رضاكِ لأهتدي؟</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-8 items-center">
+                        <p class="md:text-left">في مطلعِ <span class="text-coffee font-bold">الدّيسمبرِ</span> أشرقتْ أيّامُنا</p>
+                        <p class="md:text-right">وبقربِ حسنِكِ صارَ حُبّكِ مَوردي</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-8 items-center">
+                        <p class="md:text-left">أنتِ الأميرةُ في عروشِ مشاعري</p>
+                        <p class="md:text-right">والوردُ يأخذُ عطرَهُ منكِ غَدي</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-8 items-center">
+                        <p class="md:text-left">فتبسّمي يا حلوتي وتدلّلي</p>
+                        <p class="md:text-right">فالعمرُ دونَ رضاكِ ليسَ بمُجدي</p>
+                    </div>
+                </div>
+                    <!-- زر كشف بيت شعري سري إضافي -->
+                <div class="mt-8 text-center">
+                    <button id="reveal-verse-btn" onclick="revealSecretVerse()" class="text-sm font-cairo text-espresso hover:text-pure-white bg-latte-light hover:bg-obsidian border border-caramel/50 px-6 py-2.5 rounded-full transition-all duration-300 shadow-sm">
+                        اكشفي البيت السري المكتوب لكِ
+                    </button>
+                    <div id="secret-verse" class="hidden mt-6 pt-6 border-t border-caramel/30 font-amiri text-2xl sm:text-3xl text-coffee font-bold">
+                        <p>« ولو أنني أُعطيتُ ملكَ زمانِنا .. لوهبتُهُ لعيونِ ريماسَ فِدا »</p>
+                        <span class="block mt-2 text-base font-normal text-espresso/75">— بقلم ياسين</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قصيدة ثانية قصيرة (مقطوعة غزلية في اسمها وذكرى ١ ديسمبر) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between hover:border-coffee transition">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-coffee text-sm font-bold">✦</span>
+                            <span class="text-xs font-semibold text-pure-white bg-coffee px-3.5 py-1 rounded-full">في وصف جمالها</span>
+                        </div>
+                        <p class="font-amiri text-xl sm:text-2xl text-obsidian leading-loose text-center">
+                            سبحانَ مَن سوّاكِ بدرَ تمامِ<br>
+                            وأذاقَ قلبي في هواكِ غرامي<br>
+                            يا حلوةَ العينينِ، يا ريماسُ يا<br>
+                            أحلى قصيدةِ حبِّ في أيّامي
+                        </p>
+                    </div>
+                </div>
+
+                    <div class="glass-card rounded-3xl p-7 flex flex-col justify-between hover:border-coffee transition">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-coffee text-sm font-bold">✦</span>
+                            <span class="text-xs font-semibold text-pure-white bg-obsidian px-3.5 py-1 rounded-full">ذكرى ١ ديسمبر</span>
+                        </div>
+                        <p class="font-amiri text-xl sm:text-2xl text-obsidian leading-loose text-center">
+                            مِن أوّلِ الدّيسمبرِ الميمونِ قد<br>
+                            كتبتْ عيونُكِ أجملَ التّاريخِ لي<br>
+                            فارضَي عن <span class="text-coffee font-bold">الياسينِ</span> يصفُ زمانُنا<br>
+                            يا تاجَ قلبي والغرامِ الأوّلِ
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم لماذا ريماس مميزة؟ (بطاقات تفاعلية) -->
+        <section class="space-y-8">
+            <div class="text-center space-y-2">
+                <h2 class="font-ruqaa text-3xl sm:text-4xl text-obsidian">لماذا أنتِ أميرتي الوحيدة؟</h2>
+                <p class="text-coffee/80 text-sm">اضغطي على كل بطاقة لتقرئي ما يميزكِ في قلبي</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <!-- بطاقة 1 -->
+                <div onclick="flipCard(this, 'ضحكتكِ وحدها كفيلة بأن تمحو تعب الدنيا بأكملها وتزرع الربيع في قلبي.')" class="glass-card rounded-2xl p-6 text-center cursor-pointer hover:-translate-y-1.5 transition-all duration-300 group">
+                    <div class="w-12 h-12 mx-auto mb-4 rounded-2xl bg-latte-light border border-caramel/30 flex items-center justify-center text-coffee font-amiri text-xl font-bold group-hover:scale-110 transition">
+                        ١
+                    </div>
+                    <h3 class="font-amiri text-2xl font-bold text-obsidian mb-2">سحر ابتسامتكِ</h3>
+                    <p class="card-desc text-sm text-coffee/80 leading-relaxed">اضغطي هنا لقراءة السر الأول...</p>
+                </div>
+
+                <!-- بطاقة 2 -->
+                <div onclick="flipCard(this, 'رقتكِ وطيبة قلبكِ تجعلني أشعر أنني ملكتُ كنزاً لا يُقدّر بثمن منذ ١ ديسمبر وحتى الأبد.')" class="glass-card rounded-2xl p-6 text-center cursor-pointer hover:-translate-y-1.5 transition-all duration-300 group">
+                    <div class="w-12 h-12 mx-auto mb-4 rounded-2xl bg-obsidian text-pure-white flex items-center justify-center text-xl group-hover:scale-110 transition">
+                        <span class="apple-emoji text-lg">🤎</span>
+                    </div>
+                    <h3 class="font-amiri text-2xl font-bold text-obsidian mb-2">نقاء روحكِ</h3>
+                    <p class="card-desc text-sm text-coffee/80 leading-relaxed">اضغطي هنا لقراءة السر الثاني...</p>
+                </div>
+
+                <!-- بطاقة 3 -->
+                <div onclick="flipCard(this, 'حتى في لحظات زعلِكِ ودلالكِ، تبقين أجمل وأرق إنسانة رأتها عيني على الإطلاق.')" class="glass-card rounded-2xl p-6 text-center cursor-pointer hover:-translate-y-1.5 transition-all duration-300 group">
+                    <div class="w-12 h-12 mx-auto mb-4 rounded-2xl bg-latte-light border border-caramel/30 flex items-center justify-center text-coffee font-amiri text-xl font-bold group-hover:scale-110 transition">
+                        ٣
+                    </div>
+                    <h3 class="font-amiri text-2xl font-bold text-obsidian mb-2">دلالكِ الملكي</h3>
+                    <p class="card-desc text-sm text-coffee/80 leading-relaxed">اضغطي هنا لقراءة السر الثالث...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم المصالحة التفاعلي النهائي -->
+        <section class="pt-4">
+            <div class="glass-card rounded-3xl p-8 sm:p-10 text-center bg-gradient-to-b from-pure-white to-latte-light/70 border-2 border-caramel/40">
+                <h2 class="font-ruqaa text-3xl sm:text-5xl text-obsidian mb-4">هل رضيتِ الآن يا حلوتي؟</h2>
+                <p class="font-amiri text-xl text-espresso/85 mb-8 max-w-lg mx-auto">
+                    قلبي ينتظر إشارة منكِ ليعود إليه النبض والفرح وتكتمل فرحتنا بـ ١ ديسمبر..
+                </p>
+
+                <div id="forgive-buttons" class="flex flex-wrap justify-center items-center gap-4">
+                    <button onclick="acceptApology()" class="px-8 py-4 rounded-full bg-gradient-to-r from-obsidian via-espresso to-coffee text-pure-white font-bold text-lg shadow-xl shadow-obsidian/25 hover:scale-105 transition transform active:scale-95 flex items-center gap-2 border border-caramel/40">
+                        <span>رضيت عنك</span>
+                        <span class="apple-emoji text-base">🤎</span>
+                    </button>
+                    
+                    <button id="shy-btn" onmouseover="moveShyButton(this)" onclick="moveShyButton(this)" class="px-6 py-3 rounded-full bg-pure-white text-obsidian border border-caramel/50 font-medium text-sm shadow-sm transition-all duration-200">
+                        لسه زعلانة شوية
+                    </button>
+                </div>
+
+                <!-- رسالة الاحتفال بعد الضغط على "رضيت" -->
+                <div id="celebration-box" class="hidden mt-6 p-6 rounded-2xl bg-pure-white border border-caramel/50 shadow-inner space-y-3">
+                    <div class="apple-emoji text-2xl">🤎 🤍 ✨</div>
+                    <h3 class="font-ruqaa text-3xl text-coffee">يا فرحة قلب ياسين كلّه!</h3>
+                    <p class="font-amiri text-2xl text-obsidian">
+                        الله لا يحرمني منكِ يا أميرتي ريماس، كل عام و ١ ديسمبر يجمعنا على الحب والرضا والابتسامة.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="relative z-10 text-center pb-10 px-4">
+        <p class="font-amiri text-lg text-espresso/75">
+            صُنع بكل حب وشغف من <span class="text-obsidian font-bold">ياسين</span> إلى <span class="text-obsidian font-bold">ريماس</span> • ذكرى ١ ديسمبر <span class="apple-emoji text-sm">🤎</span>
+        </p>
+    </footer>
+
+    <!-- السكربت التفاعلي -->
+    <script>
+        // 1. فتح الظرف التفاعلي وإطلاق القلوب بهدوء
+        function openLoveLetter() {
+            const closedState = document.getElementById('envelope-closed-state');
+            const openedState = document.getElementById('envelope-opened-state');
+            
+            closedState.classList.add('hidden');
+            openedState.classList.remove('hidden');
+            
+            createMultipleHearts(window.innerWidth / 2, window.innerHeight / 2, 10);
+        }
+
+        // 2. كشف البيت الشعري السري
+        function revealSecretVerse() {
+            const verse = document.getElementById('secret-verse');
+            const btn = document.getElementById('reveal-verse-btn');
+            
+            verse.classList.remove('hidden');
+            btn.classList.add('hidden');
+            createMultipleHearts(window.innerWidth / 2, window.innerHeight / 2, 6);
+        }
+
+        // 3. تقليب/كشف محتوى البطاقات الثلاث
+        function flipCard(cardElement, secretText) {
+            const desc = cardElement.querySelector('.card-desc');
+            desc.textContent = secretText;
+            desc.classList.remove('text-sm', 'text-coffee/80');
+            desc.classList.add('font-amiri', 'text-lg', 'text-obsidian', 'font-medium');
+            cardElement.classList.add('bg-pure-white', 'border-obsidian');
+            
+            const rect = cardElement.getBoundingClientRect();
+            createMultipleHearts(rect.left + rect.width / 2, rect.top + rect.height / 2, 4);
+        }
+
+        // 4. تحريك زر "لسه زعلانة" بلطف ومرح بدون زحمة إيموجيات
+        let moveCount = 0;
+        const sweetMessages = [
+            "ما أقدر على زعلك والله",
+            "اضغطي على الزر البني أحلى 🤎",
+            "عيونك ما يليق بها الزعل",
+            "حقك عليّ يا أميرتي",
+            "خلاص سامحيني يا حلوتي 🤍"
+        ];
+        function moveShyButton(btn) {
+            const x = (Math.random() - 0.5) * 160;
+            const y = (Math.random() - 0.5) * 80;
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+            btn.textContent = sweetMessages[moveCount % sweetMessages.length];
+            btn.classList.add('apple-emoji');
+            moveCount++;
+        }
+
+        // 5. الاحتفال عند قبول المصالحة بهدوء وأناقة
+        function acceptApology() {
+            document.getElementById('forgive-buttons').classList.add('hidden');
+            document.getElementById('celebration-box').classList.remove('hidden');
+            
+            for (let i = 0; i < 4; i++) {
+                setTimeout(() => {
+                    createMultipleHearts(
+                        Math.random() * window.innerWidth,
+                        Math.random() * (window.innerHeight * 0.7),
+                        8
+                    );
+                }, i * 260);
+            }
+        }
+
+        // 6. إيموجيات آيفون منتقاة وراقية جداً متناسقة مع البني والأبيض والأسود فقط
+        const emojis = ['🤎', '🤍', '🖤', '✨'];
+
+        function spawnSingleHeart(x, y) {
+            const el = document.createElement('div');
+            el.className = 'floating-particle apple-emoji text-xl select-none';
+            el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            const offsetX = (Math.random() - 0.5) * 50;
+            const offsetY = (Math.random() - 0.5) * 35;
+            
+            el.style.left = `${x + offsetX}px`;
+            el.style.top = `${y + offsetY}px`;
+            el.style.fontSize = `${Math.random() * 8 + 16}px`;
+            
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 3000);
+        }
+
+        function createMultipleHearts(x, y, count) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => spawnSingleHeart(x, y), i * 60);
+            }
+        }
+
+        function spawnHeartBurst(e) {
+            createMultipleHearts(e.clientX, e.clientY, 8);
+        }
+
+        document.addEventListener('click', (e) => {
+            if (e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A') {
+                spawnSingleHeart(e.clientX, e.clientY);
+            }
+        });
+
+        // 7. رسم بتلات هادئة وخفيفة بألوان البني الكراميل والأسود الفحمي في الخلفية
+        const canvas = document.getElementById('petalsCanvas');
+        const ctx = canvas.getContext('2d');
+        let petals = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Petal {
+            constructor() {
+                this.reset();
+                this.y = Math.random() * canvas.height;
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = -20;
+                this.size = Math.random() * 6 + 4;
+                this.speedY = Math.random() * 0.55 + 0.25;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.angle = Math.random() * Math.PI * 2;
+                this.spin = (Math.random() - 0.5) * 0.015;
+                this.opacity = Math.random() * 0.22 + 0.08;
+                const palette = [
+                    'rgba(166, 123, 91,', // بني كراميل
+                    'rgba(92, 58, 33,',   // بني قهوة
+                    'rgba(18, 13, 11,'    // أسود فحمي
+                ];
+                this.color = palette[Math.floor(Math.random() * palette.length)];
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(this.angle) * 0.25;
+                this.angle += this.spin;
+                if (this.y > canvas.height + 20) {
+                    this.reset();
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.bezierCurveTo(this.size, -this.size, this.size * 1.5, this.size * 0.5, 0, this.size * 1.5);
+                ctx.bezierCurveTo(-this.size * 1.5, this.size * 0.5, -this.size, -this.size, 0, 0);
+                ctx.fillStyle = `${this.color} ${this.opacity})`;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function initPetals() {
+            petals = [];
+            const count = window.innerWidth < 640 ? 12 : 20;
+            for (let i = 0; i < count; i++) {
+                petals.push(new Petal());
+            }
+        }
+
+        function animatePetals() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            petals.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animatePetals);
+        }
+
+        window.onload = function() {
+            initPetals();
+            animatePetals();
+        };
+    </script>
+</body>
+</html>
